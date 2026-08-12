@@ -85,24 +85,87 @@
         /* Hero Section */
         .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; z-index: 2; padding: 2rem; }
 
-        .hero-image-container { position: relative; width: 380px; height: 380px; margin-bottom: 3rem; display: flex; justify-content: center; align-items: center; }
-        .glowing-aura { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle, rgba(230, 165, 176, 0.4) 0%, transparent 70%); filter: blur(40px); animation: pulse 4s infinite ease-in-out; }
-        .organic-border { position: absolute; width: 105%; height: 105%; border: 2px solid var(--gold); border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%; animation: morph 8s ease-in-out infinite, spin 20s linear infinite; box-shadow: 0 0 30px rgba(212, 175, 55, 0.3); }
-        .hero-image-wrapper {
-            width: 100%; height: 100%; overflow: hidden;
-            border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%;
-            animation: morph 8s ease-in-out infinite; position: relative; z-index: 5;
-            border: 8px solid var(--bg-dark); box-shadow: 0 20px 60px rgba(0,0,0,0.8);
-            transition: transform 0.3s ease-out;
-            /* Entrance Animation */
-            opacity: 0; transform: scale(0.5); filter: blur(20px);
+        /* 3D Royal Frame Container */
+        .tilt-container {
+            perspective: 1200px;
+            margin-bottom: 3rem;
+            z-index: 5;
         }
-        .hero-image-wrapper.revealed { opacity: 1; transform: scale(1); filter: blur(0); transition: all 2s cubic-bezier(0.22, 1, 0.36, 1); }
-        .hero-image { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s ease; }
+        
+        .royal-frame {
+            position: relative;
+            width: 360px;
+            height: 460px; /* Portrait size to beautifully fit the saree image */
+            background: linear-gradient(135deg, #d4af37, #f7e8b8, #8a6d3b, #d4af37);
+            padding: 15px;
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 40px rgba(212, 175, 55, 0.3);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        .royal-frame.revealed {
+            opacity: 1;
+            animation: float 6s ease-in-out infinite, fadeUp 1.5s ease forwards;
+        }
 
-        @keyframes morph { 0% { border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%; } 50% { border-radius: 45% 55% 60% 40% / 55% 50% 50% 45%; } 100% { border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%; } }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
+        .royal-frame::before { /* Inner border */
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .corner-decoration {
+            position: absolute;
+            width: 30px; height: 30px;
+            color: #fff;
+            font-size: 1.8rem;
+            text-shadow: 0 0 8px var(--gold);
+            z-index: 11;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .corner-tl { top: 2px; left: 2px; }
+        .corner-tr { top: 2px; right: 2px; }
+        .corner-bl { bottom: 2px; left: 2px; }
+        .corner-br { bottom: 2px; right: 2px; }
+        
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+        .hero-image {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: saturate(1.1) contrast(1.05);
+        }
+
+        /* Glass Shine Sweep */
+        .glass-shine {
+            position: absolute;
+            top: -50%; left: -100%;
+            width: 60%; height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(25deg);
+            animation: shine 6s infinite ease-in-out;
+            z-index: 12;
+            pointer-events: none;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
 
         .hero-subtitle { font-family: 'Cinzel', serif; color: var(--rose); letter-spacing: 5px; font-size: 1rem; text-transform: uppercase; margin-bottom: 1rem; opacity: 0; animation: fadeUp 1s ease 1.5s forwards; }
         .hero-title {
@@ -118,7 +181,6 @@
 
         .scroll-indicator { position: absolute; bottom: 40px; color: var(--rose); font-size: 1.5rem; animation: bounce 2s infinite; cursor: none; z-index: 10; border: 1px solid var(--rose); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; animation: bounce 2s infinite 3.5s, fadeUp 1s ease 3.5s forwards; }
 
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
         /* Message Section */
@@ -138,11 +200,9 @@
         .card-poem .highlight { color: var(--rose); font-weight: 600; font-style: normal; letter-spacing: 1px; }
         .signature { font-family: 'Great Vibes', cursive; font-size: 3rem; background: linear-gradient(to right, var(--gold-light), var(--rose)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-top: 2rem; }
 
-        /* Floating Background Words */
         .floating-word { position: absolute; font-family: 'Great Vibes', cursive; color: rgba(255, 255, 255, 0.05); pointer-events: none; z-index: 0; animation: floatUp 10s linear infinite; }
         @keyframes floatUp { 0% { transform: translateY(50px) scale(0.8); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-200px) scale(1.2); opacity: 0; } }
 
-        /* Magnetic Button */
         .surprise-btn { margin-top: 3rem; padding: 15px 40px; background: transparent; border: 1px solid var(--rose); color: var(--cream); font-family: 'Cinzel', serif; letter-spacing: 2px; text-transform: uppercase; cursor: none; position: relative; overflow: hidden; transition: color 0.5s ease; z-index: 1; }
         .surprise-btn::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--rose); transform: translateY(100%); transition: transform 0.4s ease; z-index: -1; }
         .surprise-btn:hover::before { transform: translateY(0); }
@@ -153,7 +213,7 @@
         @media (max-width: 768px) {
             body { cursor: auto; }
             .cursor-dot, .cursor-outline { display: none; }
-            .hero-image-container { width: 280px; height: 280px; }
+            .royal-frame { width: 280px; height: 360px; }
             .hero-title { font-size: 4rem; }
             .luxury-card { padding: 4rem 2rem; }
             .card-poem { font-size: 1.3rem; }
@@ -169,7 +229,7 @@
 
     <!-- Entry Overlay for Music Auto-play -->
     <div id="entry-overlay">
-        <h1 class="entry-title">A Special Surprise for Pratima</h1>
+        <h1 class="entry-title">A Royal Surprise for Pratima</h1>
         <button class="entry-btn" id="enterBtn">Enter with Sound</button>
     </div>
 
@@ -181,17 +241,22 @@
         <i class="fas fa-pause"></i>
     </div>
     <audio id="bgMusic" loop>
-        <!-- Beautiful royalty free romantic piano track -->
-        <source src="https://www.bensound.com/bensound-music/bensound-relaxing.mp3" type="audio/mpeg">
+        <!-- Happy Birthday Instrumental Music -->
+        <source src="https://archive.org/download/HappyBirthday_201607/Happy%20Birthday.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-image-container">
-            <div class="glowing-aura"></div>
-            <div class="organic-border"></div>
-            <div class="hero-image-wrapper" id="heroImageWrapper">
-                <img src="https://z-cdn-media.chatglm.cn/files/e878a980-dbbc-4cf0-819d-5c2021a9fea1.jpeg?auth_key=1886527461-ea27b0f0a4bb472a9cf88f29f25c05b9-0-ec94be6ffc10e7bf0f08fe05d128f286" alt="Pratima Maity" class="hero-image" onerror="this.src='https://images.unsplash.com/photo-1521412644187-c49fa049e84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+        <div class="tilt-container">
+            <div class="royal-frame" id="heroImageWrapper">
+                <div class="corner-decoration corner-tl">✦</div>
+                <div class="corner-decoration corner-tr">✦</div>
+                <div class="corner-decoration corner-bl">✦</div>
+                <div class="corner-decoration corner-br">✦</div>
+                <div class="image-wrapper">
+                    <img src="https://z-cdn-media.chatglm.cn/files/d9804a33-7e94-4e36-9052-2c245341bd77.jpeg?auth_key=1886528122-70b67eb989b54383a62aeb4ec16c8758-0-f213d06ce17eecd2927efb7f8a8dbc60" alt="Pratima Maity" class="hero-image" onerror="this.src='https://images.unsplash.com/photo-1521412644187-c49fa049e84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    <div class="glass-shine"></div>
+                </div>
             </div>
         </div>
         
@@ -327,12 +392,14 @@
             el.addEventListener('mouseleave', () => outline.classList.remove('hover-grow'));
         });
 
-        // --- Hero Image Parallax ---
-        const heroWrapper = document.getElementById('heroImageWrapper');
+        // --- 3D Tilt Effect on Image Frame ---
+        const tiltContainer = document.querySelector('.tilt-container');
+        const royalFrame = document.getElementById('heroImageWrapper');
         document.addEventListener('mousemove', (e) => {
-            const x = (window.innerWidth / 2 - e.clientX) / 30;
-            const y = (window.innerHeight / 2 - e.clientY) / 30;
-            heroWrapper.style.transform = `translate(${x}px, ${y}px)`;
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 15;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / -15;
+            // We apply tilt to the frame, but preserve the float animation!
+            royalFrame.style.transform = `rotateY(${yAxis}deg) rotateX(${xAxis}deg)`;
         });
 
         // --- Scroll Reveal ---
