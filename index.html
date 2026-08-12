@@ -519,9 +519,9 @@
             setTimeout(() => { document.getElementById('preloader').classList.add('hidden'); }, 1500);
         });
 
-        // --- Age Calculator ---
+        // --- Age Calculator (Updated to 2009) ---
         function calculateAge() {
-            const dob = new Date('2010-08-12');
+            const dob = new Date('2009-08-12'); // Corrected DOB
             const today = new Date();
             let age = today.getFullYear() - dob.getFullYear();
             const m = today.getMonth() - dob.getMonth();
