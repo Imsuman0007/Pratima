@@ -19,415 +19,137 @@
             --cream: #fff5f7;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-dark);
             background: radial-gradient(circle at 50% 0%, var(--wine) 0%, var(--bg-dark) 50%, #000 100%);
             color: var(--cream);
             overflow-x: hidden;
-            cursor: none; /* Hide default cursor for custom one */
+            cursor: none;
         }
 
         /* Custom Cursor */
         .cursor-dot, .cursor-outline {
-            position: fixed;
-            top: 0;
-            left: 0;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
+            position: fixed; top: 0; left: 0; border-radius: 50%;
+            pointer-events: none; z-index: 9999;
             transform: translate(-50%, -50%);
-            transition: transform 0.1s ease, opacity 0.3s ease;
         }
-        .cursor-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--gold);
-            box-shadow: 0 0 10px var(--gold);
-        }
+        .cursor-dot { width: 8px; height: 8px; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
         .cursor-outline {
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--rose);
-            transition: transform 0.2s ease-out, width 0.3s, height 0.3s;
+            width: 40px; height: 40px; border: 1px solid var(--rose);
+            transition: transform 0.2s ease-out, width 0.3s, height 0.3s, background 0.3s;
         }
         .cursor-outline.hover-grow {
-            width: 60px;
-            height: 60px;
-            background: rgba(230, 165, 176, 0.1);
-            border-color: var(--gold);
+            width: 60px; height: 60px; background: rgba(230, 165, 176, 0.1); border-color: var(--gold);
+        }
+
+        /* Entry Overlay */
+        #entry-overlay {
+            position: fixed; inset: 0; background: #000; z-index: 10001;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+        }
+        #entry-overlay.hidden { opacity: 0; visibility: hidden; }
+        .entry-btn {
+            background: transparent; border: 1px solid var(--gold); color: var(--cream);
+            padding: 20px 50px; font-family: 'Cinzel', serif; letter-spacing: 3px;
+            font-size: 1.2rem; cursor: none; transition: all 0.4s ease;
+            animation: pulse-glow 2s infinite;
+        }
+        .entry-btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 40px var(--gold); }
+        .entry-title {
+            font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--rose);
+            margin-bottom: 30px; text-align: center;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
         }
 
         /* Particle Canvas */
-        #particle-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* Preloader */
-        #preloader {
-            position: fixed;
-            inset: 0;
-            background: #000;
-            z-index: 10000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            transition: opacity 1s ease;
-        }
-        #preloader.hidden { opacity: 0; pointer-events: none; }
-        
-        .loader-ring {
-            width: 100px;
-            height: 100px;
-            border: 3px solid transparent;
-            border-top-color: var(--gold);
-            border-right-color: var(--rose);
-            border-radius: 50%;
-            animation: spin 1.5s linear infinite;
-            margin-bottom: 2rem;
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
-        }
-        .loader-text {
-            font-family: 'Cinzel', serif;
-            letter-spacing: 4px;
-            color: var(--gold);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            animation: pulse 2s infinite;
-        }
+        #particle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
         /* Music Button */
         .music-btn {
-            position: fixed;
-            top: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--gold);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: none;
-            z-index: 100;
-            color: var(--gold);
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
+            position: fixed; top: 30px; right: 30px; width: 50px; height: 50px;
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);
+            border: 1px solid var(--gold); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: none; z-index: 100; color: var(--gold); font-size: 1.2rem; transition: all 0.3s ease;
         }
         .music-btn:hover { background: var(--gold); color: var(--bg-dark); box-shadow: 0 0 20px var(--gold); }
         .music-btn.playing { animation: spin 4s linear infinite; }
 
         /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            position: relative;
-            z-index: 2;
-            padding: 2rem;
-        }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; z-index: 2; padding: 2rem; }
 
-        .hero-image-container {
-            position: relative;
-            width: 380px;
-            height: 380px;
-            margin-bottom: 3rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .glowing-aura {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, rgba(230, 165, 176, 0.4) 0%, transparent 70%);
-            filter: blur(40px);
-            animation: pulse 4s infinite ease-in-out;
-        }
-
-        .organic-border {
-            position: absolute;
-            width: 105%;
-            height: 105%;
-            border: 2px solid var(--gold);
-            border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%;
-            animation: morph 8s ease-in-out infinite, spin 20s linear infinite;
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
-        }
-
+        .hero-image-container { position: relative; width: 380px; height: 380px; margin-bottom: 3rem; display: flex; justify-content: center; align-items: center; }
+        .glowing-aura { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle, rgba(230, 165, 176, 0.4) 0%, transparent 70%); filter: blur(40px); animation: pulse 4s infinite ease-in-out; }
+        .organic-border { position: absolute; width: 105%; height: 105%; border: 2px solid var(--gold); border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%; animation: morph 8s ease-in-out infinite, spin 20s linear infinite; box-shadow: 0 0 30px rgba(212, 175, 55, 0.3); }
         .hero-image-wrapper {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
+            width: 100%; height: 100%; overflow: hidden;
             border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%;
-            animation: morph 8s ease-in-out infinite;
-            position: relative;
-            z-index: 5;
-            border: 8px solid var(--bg-dark);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            animation: morph 8s ease-in-out infinite; position: relative; z-index: 5;
+            border: 8px solid var(--bg-dark); box-shadow: 0 20px 60px rgba(0,0,0,0.8);
             transition: transform 0.3s ease-out;
+            /* Entrance Animation */
+            opacity: 0; transform: scale(0.5); filter: blur(20px);
         }
+        .hero-image-wrapper.revealed { opacity: 1; transform: scale(1); filter: blur(0); transition: all 2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .hero-image { width: 100%; height: 100%; object-fit: cover; transition: transform 1.5s ease; }
 
-        .hero-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 1.5s ease;
-        }
-
-        @keyframes morph {
-            0% { border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%; }
-            50% { border-radius: 45% 55% 60% 40% / 55% 50% 50% 45%; }
-            100% { border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%; }
-        }
-
+        @keyframes morph { 0% { border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%; } 50% { border-radius: 45% 55% 60% 40% / 55% 50% 50% 45%; } 100% { border-radius: 62% 38% 42% 58% / 45% 42% 58% 55%; } }
         @keyframes spin { 100% { transform: rotate(360deg); } }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.1); opacity: 1; }
-        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
 
-        .hero-subtitle {
-            font-family: 'Cinzel', serif;
-            color: var(--rose);
-            letter-spacing: 5px;
-            font-size: 1rem;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            opacity: 0;
-            animation: fadeUp 1s ease 0.5s forwards;
-        }
-
+        .hero-subtitle { font-family: 'Cinzel', serif; color: var(--rose); letter-spacing: 5px; font-size: 1rem; text-transform: uppercase; margin-bottom: 1rem; opacity: 0; animation: fadeUp 1s ease 1.5s forwards; }
         .hero-title {
-            font-family: 'Great Vibes', cursive;
-            font-size: 6rem;
+            font-family: 'Great Vibes', cursive; font-size: 6rem;
             background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--rose) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            opacity: 0;
-            animation: fadeUp 1.5s ease 1s forwards;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1.1; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 1.5s ease 2s forwards;
             filter: drop-shadow(0 5px 15px rgba(212, 175, 55, 0.3));
         }
+        .hero-text { max-width: 650px; font-size: 1.1rem; line-height: 1.8; color: rgba(255, 245, 247, 0.8); margin-bottom: 2rem; opacity: 0; animation: fadeUp 1.5s ease 2.5s forwards; font-weight: 300; }
+        .typewriter-line { min-height: 30px; opacity: 0; animation: fadeUp 1s ease 3s forwards; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.4rem; color: var(--gold-light); margin-bottom: 2rem; }
+        .hero-text .age-badge { color: var(--gold); font-weight: 600; border-bottom: 1px solid var(--gold); }
 
-        .hero-text {
-            max-width: 650px;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: rgba(255, 245, 247, 0.8);
-            margin-bottom: 2rem;
-            opacity: 0;
-            animation: fadeUp 1.5s ease 1.5s forwards;
-            font-weight: 300;
-        }
+        .scroll-indicator { position: absolute; bottom: 40px; color: var(--rose); font-size: 1.5rem; animation: bounce 2s infinite; cursor: none; z-index: 10; border: 1px solid var(--rose); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; animation: bounce 2s infinite 3.5s, fadeUp 1s ease 3.5s forwards; }
 
-        .hero-text .age-badge {
-            color: var(--gold);
-            font-weight: 600;
-            border-bottom: 1px solid var(--gold);
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            color: var(--rose);
-            font-size: 1.5rem;
-            animation: bounce 2s infinite;
-            cursor: none;
-            z-index: 10;
-            border: 1px solid var(--rose);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
         /* Message Section */
-        .message-section {
-            min-height: 100vh;
-            padding: 6rem 2rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
+        .message-section { min-height: 100vh; padding: 6rem 2rem; display: flex; justify-content: center; align-items: center; position: relative; z-index: 2; }
+        .luxury-card { position: relative; max-width: 900px; width: 100%; padding: 5rem 4rem; background: rgba(31, 15, 21, 0.6); backdrop-filter: blur(20px); border-radius: 20px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,0.5); overflow: hidden; }
+        .luxury-card::before { content: ''; position: absolute; inset: -2px; background: conic-gradient(from 0deg, transparent, var(--gold), transparent, var(--rose), transparent); border-radius: 20px; z-index: -1; animation: rotateBorder 4s linear infinite; }
+        .luxury-card::after { content: ''; position: absolute; inset: 0; background: rgba(31, 15, 21, 0.95); border-radius: 18px; z-index: -1; }
+        @keyframes rotateBorder { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        .luxury-card {
-            position: relative;
-            max-width: 900px;
-            width: 100%;
-            padding: 5rem 4rem;
-            background: rgba(31, 15, 21, 0.6);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-            overflow: hidden;
-        }
+        .card-header { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); background: var(--bg-dark); border: 1px solid var(--gold); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--gold); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2); }
 
-        /* Animated Gradient Border */
-        .luxury-card::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: conic-gradient(from 0deg, transparent, var(--gold), transparent, var(--rose), transparent);
-            border-radius: 20px;
-            z-index: -1;
-            animation: rotateBorder 4s linear infinite;
-        }
-        
-        .luxury-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: rgba(31, 15, 21, 0.95);
-            border-radius: 18px;
-            z-index: -1;
-        }
+        .reveal-text { opacity: 0; transform: translateY(30px); transition: all 1s ease; }
+        .reveal-text.active { opacity: 1; transform: translateY(0); }
 
-        @keyframes rotateBorder {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        .card-title { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold); margin-bottom: 2rem; letter-spacing: 2px; }
+        .card-poem { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; line-height: 2.2; color: var(--cream); margin-bottom: 2rem; font-style: italic; }
+        .card-poem .highlight { color: var(--rose); font-weight: 600; font-style: normal; letter-spacing: 1px; }
+        .signature { font-family: 'Great Vibes', cursive; font-size: 3rem; background: linear-gradient(to right, var(--gold-light), var(--rose)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-top: 2rem; }
 
-        .card-header {
-            position: absolute;
-            top: -40px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--bg-dark);
-            border: 1px solid var(--gold);
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            color: var(--gold);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
-        }
+        /* Floating Background Words */
+        .floating-word { position: absolute; font-family: 'Great Vibes', cursive; color: rgba(255, 255, 255, 0.05); pointer-events: none; z-index: 0; animation: floatUp 10s linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(50px) scale(0.8); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-200px) scale(1.2); opacity: 0; } }
 
-        .reveal-text {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 1s ease;
-        }
-        .reveal-text.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .card-title {
-            font-family: 'Cinzel', serif;
-            font-size: 2rem;
-            color: var(--gold);
-            margin-bottom: 2rem;
-            letter-spacing: 2px;
-        }
-
-        .card-poem {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.6rem;
-            line-height: 2.2;
-            color: var(--cream);
-            margin-bottom: 2rem;
-            font-style: italic;
-        }
-
-        .card-poem .highlight {
-            color: var(--rose);
-            font-weight: 600;
-            font-style: normal;
-            letter-spacing: 1px;
-        }
-
-        .signature {
-            font-family: 'Great Vibes', cursive;
-            font-size: 3rem;
-            background: linear-gradient(to right, var(--gold-light), var(--rose));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-top: 2rem;
-        }
-
-        /* Surprise Button */
-        .surprise-btn {
-            margin-top: 3rem;
-            padding: 15px 40px;
-            background: transparent;
-            border: 1px solid var(--rose);
-            color: var(--cream);
-            font-family: 'Cinzel', serif;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: none;
-            position: relative;
-            overflow: hidden;
-            transition: color 0.5s ease;
-            z-index: 1;
-        }
-        .surprise-btn::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--rose);
-            transform: translateY(100%);
-            transition: transform 0.4s ease;
-            z-index: -1;
-        }
+        /* Magnetic Button */
+        .surprise-btn { margin-top: 3rem; padding: 15px 40px; background: transparent; border: 1px solid var(--rose); color: var(--cream); font-family: 'Cinzel', serif; letter-spacing: 2px; text-transform: uppercase; cursor: none; position: relative; overflow: hidden; transition: color 0.5s ease; z-index: 1; }
+        .surprise-btn::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--rose); transform: translateY(100%); transition: transform 0.4s ease; z-index: -1; }
         .surprise-btn:hover::before { transform: translateY(0); }
         .surprise-btn:hover { color: var(--bg-dark); border-color: var(--bg-dark); }
 
-        footer {
-            text-align: center;
-            padding: 3rem 2rem;
-            background: #000;
-            color: rgba(255,255,255,0.4);
-            font-size: 0.8rem;
-            position: relative;
-            z-index: 2;
-            letter-spacing: 1px;
-        }
+        footer { text-align: center; padding: 3rem 2rem; background: #000; color: rgba(255,255,255,0.4); font-size: 0.8rem; position: relative; z-index: 2; letter-spacing: 1px; }
 
-        /* Responsive */
         @media (max-width: 768px) {
             body { cursor: auto; }
             .cursor-dot, .cursor-outline { display: none; }
@@ -435,7 +157,7 @@
             .hero-title { font-size: 4rem; }
             .luxury-card { padding: 4rem 2rem; }
             .card-poem { font-size: 1.3rem; }
-            .music-btn, .scroll-indicator, .surprise-btn { cursor: pointer; }
+            .music-btn, .scroll-indicator, .surprise-btn, .entry-btn { cursor: pointer; }
         }
     </style>
 </head>
@@ -445,21 +167,22 @@
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
 
-    <!-- Preloader -->
-    <div id="preloader">
-        <div class="loader-ring"></div>
-        <div class="loader-text">Preparing Magic...</div>
+    <!-- Entry Overlay for Music Auto-play -->
+    <div id="entry-overlay">
+        <h1 class="entry-title">A Special Surprise for Pratima</h1>
+        <button class="entry-btn" id="enterBtn">Enter with Sound</button>
     </div>
 
     <!-- Canvas for Particles & Fireworks -->
     <canvas id="particle-canvas"></canvas>
 
     <!-- Music Button -->
-    <div class="music-btn" id="musicBtn" title="Play Ambient Music">
-        <i class="fas fa-music"></i>
+    <div class="music-btn" id="musicBtn" title="Toggle Music">
+        <i class="fas fa-pause"></i>
     </div>
     <audio id="bgMusic" loop>
-        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+        <!-- Beautiful royalty free romantic piano track -->
+        <source src="https://www.bensound.com/bensound-music/bensound-relaxing.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Hero Section -->
@@ -474,6 +197,7 @@
         
         <div class="hero-subtitle">The 12th of August</div>
         <h1 class="hero-title">Pratima Maity</h1>
+        <div class="typewriter-line" id="typewriter"></div>
         <p class="hero-text">
             Today, the stars align to celebrate the day you came into this world. 
             Like a delicate lotus blooming in the moonlight, your presence brings grace, peace, and beauty into my life. 
@@ -488,6 +212,7 @@
     <!-- Message Section -->
     <section class="message-section" id="messageSection">
         <div class="luxury-card">
+            <div id="floatingWordsContainer"></div>
             <div class="card-header">❀</div>
             
             <div class="reveal-text">
@@ -514,14 +239,42 @@
     </footer>
 
     <script>
-        // --- Preloader ---
-        window.addEventListener('load', () => {
-            setTimeout(() => { document.getElementById('preloader').classList.add('hidden'); }, 1500);
+        // --- Entry Overlay & Music Start ---
+        const entryOverlay = document.getElementById('entry-overlay');
+        const musicBtn = document.getElementById('musicBtn');
+        const music = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        document.getElementById('enterBtn').addEventListener('click', () => {
+            entryOverlay.classList.add('hidden');
+            music.play().then(() => {
+                isPlaying = true;
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                musicBtn.classList.add('playing');
+                // Trigger opening fireworks and image reveal
+                document.getElementById('heroImageWrapper').classList.add('revealed');
+                createFirework(window.innerWidth / 2, window.innerHeight / 2);
+                setTimeout(() => createFirework(window.innerWidth / 3, window.innerHeight / 3), 300);
+                setTimeout(() => createFirework(window.innerWidth * 2 / 3, window.innerHeight / 3), 600);
+            }).catch(e => console.log("Audio play blocked"));
         });
 
-        // --- Age Calculator (Updated to 2009) ---
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                music.play();
+                musicBtn.classList.add('playing');
+                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // --- Age Calculator (DOB: 12.08.2009) ---
         function calculateAge() {
-            const dob = new Date('2009-08-12'); // Corrected DOB
+            const dob = new Date('2009-08-12');
             const today = new Date();
             let age = today.getFullYear() - dob.getFullYear();
             const m = today.getMonth() - dob.getMonth();
@@ -530,27 +283,45 @@
         }
         calculateAge();
 
+        // --- Typewriter Effect ---
+        const phrases = ["My Beautiful Lotus", "My Forever & Always", "My Quiet Sanctuary", "Happy Birthday, My Love"];
+        let pIndex = 0, cIndex = 0, isDeleting = false;
+        const typeTarget = document.getElementById('typewriter');
+
+        function typeWriter() {
+            const current = phrases[pIndex];
+            if (isDeleting) {
+                typeTarget.textContent = current.substring(0, cIndex--);
+            } else {
+                typeTarget.textContent = current.substring(0, cIndex++);
+            }
+            let speed = isDeleting ? 50 : 100;
+            if (!isDeleting && cIndex === current.length + 1) {
+                speed = 2000; isDeleting = true;
+            } else if (isDeleting && cIndex === 0) {
+                isDeleting = false;
+                pIndex = (pIndex + 1) % phrases.length;
+                speed = 500;
+            }
+            setTimeout(typeWriter, speed);
+        }
+        setTimeout(typeWriter, 3500);
+
         // --- Custom Cursor ---
         const dot = document.querySelector('.cursor-dot');
         const outline = document.querySelector('.cursor-outline');
         let mouseX = 0, mouseY = 0, outX = 0, outY = 0;
-
         window.addEventListener('mousemove', e => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            dot.style.left = mouseX + 'px';
-            dot.style.top = mouseY + 'px';
+            mouseX = e.clientX; mouseY = e.clientY;
+            dot.style.left = mouseX + 'px'; dot.style.top = mouseY + 'px';
         });
-
         function animateCursor() {
             outX += (mouseX - outX) * 0.1;
             outY += (mouseY - outY) * 0.1;
-            outline.style.left = outX + 'px';
-            outline.style.top = outY + 'px';
+            outline.style.left = outX + 'px'; outline.style.top = outY + 'px';
             requestAnimationFrame(animateCursor);
         }
         animateCursor();
-
         document.querySelectorAll('button, a, .music-btn, .scroll-indicator').forEach(el => {
             el.addEventListener('mouseenter', () => outline.classList.add('hover-grow'));
             el.addEventListener('mouseleave', () => outline.classList.remove('hover-grow'));
@@ -572,148 +343,99 @@
         }, { threshold: 0.2 });
         observer.observe(document.querySelector('.reveal-text'));
 
-        // --- Music Toggle ---
-        const musicBtn = document.getElementById('musicBtn');
-        const music = document.getElementById('bgMusic');
-        let isPlaying = false;
-        musicBtn.addEventListener('click', () => {
-            if (isPlaying) {
-                music.pause();
-                musicBtn.classList.remove('playing');
-                musicBtn.innerHTML = '<i class="fas fa-music"></i>';
-            } else {
-                music.play().catch(e => console.log("Autoplay blocked"));
-                musicBtn.classList.add('playing');
-                musicBtn.innerHTML = '<i class="fas fa-pause"></i>';
-            }
-            isPlaying = !isPlaying;
-        });
+        // --- Floating Words Generator ---
+        const wordsContainer = document.getElementById('floatingWordsContainer');
+        const words = ["Love", "Joy", "Forever", "Peace", "Magic", "Beauty"];
+        function generateWord() {
+            const word = document.createElement('div');
+            word.classList.add('floating-word');
+            word.innerText = words[Math.floor(Math.random() * words.length)];
+            word.style.left = Math.random() * 80 + 10 + '%';
+            word.style.bottom = '0';
+            word.style.fontSize = Math.random() * 2 + 1 + 'rem';
+            word.style.animationDuration = Math.random() * 5 + 8 + 's';
+            wordsContainer.appendChild(word);
+            setTimeout(() => word.remove(), 13000);
+        }
+        setInterval(generateWord, 2000);
 
-        // --- Advanced Canvas Particles (Petals + Fireflies) ---
+        // --- Advanced Canvas Particles (Petals + Fireflies + Fireworks) ---
         const canvas = document.getElementById('particle-canvas');
         const ctx = canvas.getContext('2d');
-        let particles = [];
-        let fireworks = [];
+        let particles = [], fireworks = [];
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
 
         class Petal {
-            constructor() {
-                this.reset();
-                this.y = Math.random() * canvas.height;
-            }
+            constructor() { this.reset(); this.y = Math.random() * canvas.height; }
             reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = -20;
-                this.size = Math.random() * 15 + 5;
-                this.speedY = Math.random() * 1.5 + 0.5;
-                this.speedX = Math.random() * 1 - 0.5;
-                this.sway = Math.random() * 0.05 + 0.02;
-                this.angle = Math.random() * Math.PI * 2;
-                this.opacity = Math.random() * 0.6 + 0.4;
+                this.x = Math.random() * canvas.width; this.y = -20;
+                this.size = Math.random() * 15 + 5; this.speedY = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5; this.sway = Math.random() * 0.05 + 0.02;
+                this.angle = Math.random() * Math.PI * 2; this.opacity = Math.random() * 0.6 + 0.4;
                 this.color = ['#e6a5b0', '#d98aa6', '#fff5f7', '#f7e8b8'][Math.floor(Math.random()*4)];
-                this.blur = Math.random() > 0.7 ? 2 : 0; // Depth of field
+                this.blur = Math.random() > 0.7 ? 2 : 0;
             }
             update() {
-                this.y += this.speedY;
-                this.angle += this.sway;
+                this.y += this.speedY; this.angle += this.sway;
                 this.x += this.speedX + Math.sin(this.angle) * 0.5;
                 if (this.y > canvas.height + 20) this.reset();
             }
             draw() {
-                ctx.save();
-                ctx.globalAlpha = this.opacity;
+                ctx.save(); ctx.globalAlpha = this.opacity;
                 ctx.filter = this.blur > 0 ? `blur(${this.blur}px)` : 'none';
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.angle);
-                ctx.fillStyle = this.color;
-                // Draw petal shape
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
+                ctx.translate(this.x, this.y); ctx.rotate(this.angle); ctx.fillStyle = this.color;
+                ctx.beginPath(); ctx.moveTo(0, 0);
                 ctx.quadraticCurveTo(this.size/2, this.size/2, 0, this.size);
-                ctx.quadraticCurveTo(-this.size/2, this.size/2, 0, 0);
-                ctx.fill();
-                ctx.restore();
+                ctx.quadraticCurveTo(-this.size/2, this.size/2, 0, 0); ctx.fill(); ctx.restore();
             }
         }
 
         class Firefly {
             constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 1;
-                this.speedX = (Math.random() - 0.5) * 0.5;
-                this.speedY = (Math.random() - 0.5) * 0.5;
-                this.opacity = 0;
-                this.fadeDirection = 1;
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1; this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5; this.opacity = 0; this.fadeDirection = 1;
                 this.color = '#f1c40f';
             }
             update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
+                this.x += this.speedX; this.y += this.speedY;
                 if (this.opacity > 1) this.fadeDirection = -1;
                 if (this.opacity < 0) this.fadeDirection = 1;
                 this.opacity += 0.02 * this.fadeDirection;
-                
                 if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
                 if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
             }
             draw() {
-                ctx.save();
-                ctx.globalAlpha = this.opacity;
-                ctx.shadowBlur = 15;
-                ctx.shadowColor = this.color;
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+                ctx.save(); ctx.globalAlpha = this.opacity; ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color; ctx.fillStyle = this.color;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
             }
         }
 
         class FireworkParticle {
             constructor(x, y, color) {
-                this.x = x;
-                this.y = y;
-                this.color = color;
-                const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 5 + 2;
-                this.vx = Math.cos(angle) * speed;
-                this.vy = Math.sin(angle) * speed;
-                this.life = 1;
-                this.gravity = 0.05;
+                this.x = x; this.y = y; this.color = color;
+                const angle = Math.random() * Math.PI * 2; const speed = Math.random() * 5 + 2;
+                this.vx = Math.cos(angle) * speed; this.vy = Math.sin(angle) * speed;
+                this.life = 1; this.gravity = 0.05;
             }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                this.vy += this.gravity;
-                this.life -= 0.02;
-            }
+            update() { this.x += this.vx; this.y += this.vy; this.vy += this.gravity; this.life -= 0.02; }
             draw() {
-                ctx.save();
-                ctx.globalAlpha = this.life;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = this.color;
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+                ctx.save(); ctx.globalAlpha = this.life; ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color; ctx.fillStyle = this.color;
+                ctx.beginPath(); ctx.arc(this.x, this.y, 2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
             }
         }
 
-        // Init particles
         for(let i=0; i<25; i++) particles.push(new Petal());
         for(let i=0; i<40; i++) particles.push(new Firefly());
 
         function createFirework(x, y) {
             const colors = ['#d4af37', '#e6a5b0', '#fff5f7', '#f7e8b8'];
-            for(let i=0; i<50; i++) {
+            for(let i=0; i<60; i++) {
                 fireworks.push(new FireworkParticle(x, y, colors[Math.floor(Math.random()*4)]));
             }
         }
@@ -721,25 +443,32 @@
         function animate() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => { p.update(); p.draw(); });
-            
             fireworks.forEach((f, index) => {
-                f.update();
-                f.draw();
+                f.update(); f.draw();
                 if (f.life <= 0) fireworks.splice(index, 1);
             });
-            
             requestAnimationFrame(animate);
         }
         animate();
 
-        // --- Fireworks Button ---
-        document.getElementById('fireworksBtn').addEventListener('click', (e) => {
+        // --- Magnetic Button ---
+        const magneticBtn = document.getElementById('fireworksBtn');
+        magneticBtn.addEventListener('mousemove', (e) => {
+            const rect = magneticBtn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            magneticBtn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+        });
+        magneticBtn.addEventListener('mouseleave', () => {
+            magneticBtn.style.transform = 'translate(0px, 0px)';
+        });
+
+        // --- Fireworks Button Click ---
+        magneticBtn.addEventListener('click', (e) => {
             e.preventDefault();
             const rect = e.target.getBoundingClientRect();
             const x = rect.left + rect.width / 2;
             const y = rect.top + rect.height / 2;
-            
-            // Create multiple bursts
             createFirework(x, y - 100);
             setTimeout(() => createFirework(x - 150, y - 150), 200);
             setTimeout(() => createFirework(x + 150, y - 150), 400);
